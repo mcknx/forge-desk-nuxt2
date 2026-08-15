@@ -6,27 +6,27 @@
  *
  * Registered in nuxt.config.js under `plugins`.
  */
-import Vue from 'vue'
-import rules from '~/lib/rules'
+import Vue from "vue";
+import rules from "~/lib/rules";
 
 // Money arrives in minor units everywhere, so the filter takes the currency as
 // an argument: {{ client.hourlyRateMinor | money(client.currency) }}
-Vue.filter('money', function (minor, currency) {
-  return rules.formatMoney(minor, currency)
-})
+Vue.filter("money", function (minor, currency) {
+  return rules.formatMoney(minor, currency);
+});
 
-Vue.filter('hours', function (minutes) {
-  return rules.formatHours(minutes)
-})
+Vue.filter("hours", function (minutes) {
+  return rules.formatHours(minutes);
+});
 
-Vue.filter('shortDate', function (iso) {
-  return rules.formatDate(iso)
-})
+Vue.filter("shortDate", function (iso) {
+  return rules.formatDate(iso);
+});
 
-Vue.filter('statusLabel', function (value) {
-  return rules.statusLabel(value)
-})
+Vue.filter("statusLabel", function (value) {
+  return rules.statusLabel(value);
+});
 
-Vue.filter('rate', function (minor, currency) {
-  return rules.formatMoney(minor, currency) + '/hr'
-})
+Vue.filter("rate", function (minor, currency) {
+  return rules.formatMoney(minor, currency) + "/hr";
+});

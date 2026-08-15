@@ -2,11 +2,11 @@
   "name": "forge-desk-nuxt2",
   "private": true,
   "scripts": {
-    "dev": "nuxt",
     "build": "nuxt build",
-    "start": "nuxt start",
+    "check": "node scripts/check.mjs",
+    "dev": "nuxt",
     "generate": "nuxt generate",
-    "check": "node scripts/check.mjs"
+    "start": "nuxt start"
   },
   "dependencies": {
     "core-js": "^3.39.0",

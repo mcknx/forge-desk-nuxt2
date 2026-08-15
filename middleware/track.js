@@ -7,5 +7,5 @@
  * enough to prove the middleware actually ran without inventing a feature.
  */
 export default function ({ store, route }) {
-  store.commit('setLastRoute', route.fullPath)
+  store.commit("setLastRoute", route.fullPath);
 }
