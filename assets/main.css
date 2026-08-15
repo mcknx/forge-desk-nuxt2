@@ -1,0 +1,488 @@
+/*
+ * Deliberately dated. The Nuxt 3 app next door is a dark Tailwind build; this
+ * one is a 2013 admin panel — system sans, hairline borders, square corners,
+ * one accent blue, tables instead of cards. Screenshot them side by side and
+ * the difference reads instantly, which is the whole point of keeping both.
+ *
+ * Hand-written CSS on purpose: no framework, no preprocessor, no build step
+ * beyond what Nuxt 2 already does.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eceff1;
+  color: #222;
+  font: 13px/1.5 Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif;
+}
+
+a {
+  color: #0b5fa5;
+}
+
+a:visited {
+  color: #0b5fa5;
+}
+
+a:hover {
+  color: #093f6e;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: bold;
+  margin: 0 0 0.6em;
+  color: #14304a;
+}
+
+h1 {
+  font-size: 20px;
+}
+
+h2 {
+  font-size: 15px;
+  border-bottom: 1px solid #c9d2d8;
+  padding-bottom: 4px;
+}
+
+h3 {
+  font-size: 13px;
+}
+
+p {
+  margin: 0 0 0.9em;
+}
+
+code {
+  font-family: "Courier New", Courier, monospace;
+  background: #f4f4f0;
+  border: 1px solid #ddd;
+  padding: 0 3px;
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+/* ---- chrome ---- */
+
+.masthead {
+  background: #14304a;
+  border-bottom: 3px solid #0b5fa5;
+  color: #dbe6ef;
+}
+
+.masthead .wrap {
+  padding-top: 10px;
+  padding-bottom: 0;
+}
+
+.brand {
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.brand span {
+  font-weight: normal;
+  font-size: 11px;
+  color: #8fb3d0;
+  margin-left: 6px;
+}
+
+.mainnav {
+  margin-top: 10px;
+}
+
+.mainnav a {
+  display: inline-block;
+  padding: 5px 12px;
+  margin-right: 2px;
+  color: #cfe0ee;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+}
+
+.mainnav a:hover {
+  background: #1d436a;
+  color: #fff;
+}
+
+.mainnav a.nuxt-link-exact-active {
+  background: #eceff1;
+  color: #14304a;
+  border-color: #c9d2d8;
+  font-weight: bold;
+}
+
+.page {
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+.sitefoot {
+  border-top: 1px solid #c9d2d8;
+  background: #e2e7ea;
+  color: #5b6b78;
+  font-size: 11px;
+}
+
+.sitefoot .wrap {
+  padding-top: 10px;
+  padding-bottom: 14px;
+}
+
+.crumbs {
+  font-size: 11px;
+  color: #5b6b78;
+  margin-bottom: 10px;
+}
+
+.crumbs a {
+  text-decoration: none;
+}
+
+/* ---- panels ---- */
+
+.panel {
+  background: #fff;
+  border: 1px solid #c9d2d8;
+  margin-bottom: 14px;
+}
+
+.panel > .hd {
+  background: #f4f6f7;
+  border-bottom: 1px solid #c9d2d8;
+  padding: 6px 10px;
+  font-weight: bold;
+  color: #14304a;
+}
+
+.panel > .bd {
+  padding: 10px;
+}
+
+.panel > .bd.tight {
+  padding: 0;
+}
+
+.muted {
+  color: #6b7a86;
+}
+
+.empty {
+  padding: 18px 10px;
+  text-align: center;
+  color: #6b7a86;
+  font-style: italic;
+}
+
+/* ---- stat grid ---- */
+
+.stats {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+}
+
+.stat {
+  display: table-cell;
+  background: #fff;
+  border: 1px solid #c9d2d8;
+  padding: 10px 12px;
+  width: 25%;
+}
+
+.stat .n {
+  font-size: 24px;
+  font-weight: bold;
+  color: #14304a;
+  line-height: 1.1;
+}
+
+.stat .l {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7a86;
+}
+
+.stat.warn .n {
+  color: #9c3b2e;
+}
+
+.cols {
+  display: table;
+  width: 100%;
+  border-spacing: 14px 0;
+  margin: 0 -14px;
+}
+
+.col {
+  display: table-cell;
+  vertical-align: top;
+  width: 50%;
+}
+
+/* ---- tables ---- */
+
+table.grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+table.grid th {
+  background: #f4f6f7;
+  border-bottom: 1px solid #c9d2d8;
+  text-align: left;
+  padding: 6px 8px;
+  color: #14304a;
+  white-space: nowrap;
+}
+
+table.grid th a {
+  color: #14304a;
+  text-decoration: none;
+}
+
+table.grid th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+table.grid th.sortable:hover {
+  background: #e8edf0;
+}
+
+table.grid td {
+  border-bottom: 1px solid #e3e8eb;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+table.grid tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+
+table.grid tbody tr:hover {
+  background: #f2f7fb;
+}
+
+table.grid td.num,
+table.grid th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+table.kv td {
+  padding: 4px 8px 4px 0;
+  vertical-align: top;
+}
+
+table.kv td.k {
+  color: #6b7a86;
+  white-space: nowrap;
+  width: 130px;
+}
+
+/* ---- badges ---- */
+
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid #b9c4cc;
+  background: #f0f3f5;
+  color: #44525c;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tag.active,
+.tag.done {
+  border-color: #7fae7f;
+  background: #eaf5ea;
+  color: #33682f;
+}
+
+.tag.paused,
+.tag.in_progress {
+  border-color: #c7ab63;
+  background: #fdf6e3;
+  color: #7a5c11;
+}
+
+.tag.archived {
+  border-color: #b9c4cc;
+  background: #f0f3f5;
+  color: #6b7a86;
+}
+
+.tag.blocked,
+.tag.urgent,
+.tag.overdue {
+  border-color: #c58b83;
+  background: #fbeeec;
+  color: #9c3b2e;
+}
+
+.tag.high {
+  border-color: #c7ab63;
+  background: #fdf6e3;
+  color: #7a5c11;
+}
+
+/* ---- forms / toolbar ---- */
+
+.toolbar {
+  background: #f4f6f7;
+  border-bottom: 1px solid #c9d2d8;
+  padding: 8px 10px;
+}
+
+.toolbar label {
+  font-size: 11px;
+  color: #44525c;
+  margin-right: 4px;
+}
+
+.field {
+  display: inline-block;
+  margin: 0 12px 4px 0;
+}
+
+input[type="text"],
+input[type="search"],
+select {
+  font: 12px Tahoma, Verdana, sans-serif;
+  border: 1px solid #a9b6bf;
+  background: #fff;
+  padding: 3px 5px;
+  color: #222;
+}
+
+input[type="text"]:focus,
+select:focus {
+  outline: 1px solid #0b5fa5;
+}
+
+button,
+.btn {
+  font: 12px Tahoma, Verdana, sans-serif;
+  border: 1px solid #a9b6bf;
+  background: linear-gradient(#fdfdfd, #e8ecef);
+  padding: 3px 10px;
+  color: #24313a;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover,
+.btn:hover {
+  background: linear-gradient(#fff, #dde3e7);
+}
+
+button[disabled] {
+  color: #9aa7b0;
+  cursor: default;
+  background: #f2f4f5;
+}
+
+/* ---- pager ---- */
+
+.pager {
+  padding: 8px 10px;
+  border-top: 1px solid #c9d2d8;
+  background: #f4f6f7;
+  font-size: 11px;
+  color: #44525c;
+}
+
+.pager button {
+  margin-right: 4px;
+}
+
+.pager .pos {
+  margin: 0 8px;
+}
+
+/* ---- bar chart (14-day time) ---- */
+
+.spark {
+  display: table;
+  width: 100%;
+  height: 60px;
+  border-bottom: 1px solid #c9d2d8;
+}
+
+.spark .b {
+  display: table-cell;
+  vertical-align: bottom;
+  width: 7.14%;
+  padding: 0 1px;
+}
+
+.spark .b i {
+  display: block;
+  background: #0b5fa5;
+  min-height: 1px;
+}
+
+.spark-x {
+  font-size: 10px;
+  color: #6b7a86;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 3px;
+}
+
+.feed li {
+  border-bottom: 1px solid #e3e8eb;
+  padding: 5px 0;
+  list-style: none;
+}
+
+.feed {
+  margin: 0;
+  padding: 0;
+}
+
+.feed .when {
+  color: #6b7a86;
+  font-size: 11px;
+}
+
+.notice {
+  border: 1px solid #c7ab63;
+  background: #fdf6e3;
+  padding: 8px 10px;
+  margin-bottom: 14px;
+  color: #7a5c11;
+}
+
+@media (max-width: 720px) {
+  .stat,
+  .col {
+    display: block;
+    width: auto;
+  }
+
+  .cols {
+    display: block;
+    margin: 0;
+  }
+
+  .col {
+    margin-bottom: 14px;
+  }
+}

@@ -1,0 +1,21 @@
+# Nuxt 2 build outputs
+.nuxt
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+*.log
+
+# Misc
+.DS_Store
+.idea
+
+# Local env files
+.env
+.env*
+!.env.example
+
+# Vercel project link
+.vercel

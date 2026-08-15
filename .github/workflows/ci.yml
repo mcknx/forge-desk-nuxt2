@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# The whole point of keeping a Nuxt 2 app around is proving it still builds. A
+# static generate breaking on a newer Node is exactly what this is meant to catch.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fixture integrity check
+        run: npm run check
+
+      - name: Static build
+        run: npm run generate
+
+      - name: Confirm the detail routes were generated
+        run: |
+          test -f dist/index.html
+          test -f dist/clients/c1/index.html
+          test -f dist/tasks/t1/index.html
+          echo "generated $(find dist -name '*.html' | wc -l) HTML files"
