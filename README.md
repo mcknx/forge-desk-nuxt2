@@ -1,5 +1,7 @@
 # Forge Desk — Nuxt 2 legacy console
 
+[![CI](https://github.com/mcknx/forge-desk-nuxt2/actions/workflows/ci.yml/badge.svg)](https://github.com/mcknx/forge-desk-nuxt2/actions/workflows/ci.yml)
+
 The same product as [forge-desk-nuxt3](https://github.com/mcknx/forge-desk-nuxt3), built the way it
 would have been in 2019: **Options API, `asyncData`, Vuex, Vue filters, `head()`**.
 
